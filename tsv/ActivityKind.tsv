@@ -1,0 +1,11 @@
+Id	Name	Enum	Desc
+integer	string	string	string
+both	frontend	both	frontend
+id	名称	枚举	说明
+1	签到	SIGN	按天领取奖励，天数由 Rewards 决定
+2	冲榜	RANK	按名次领取排行奖励，榜单由 Params.rank_type 决定
+3	招募	RECRUIT	调整招募消耗或卡池
+4	增产	BOOST	按倍率提高资源产量
+5	充值	RECHARGE	按充值条件领取奖励
+6	在线	ONLINE	按累计在线分钟领取奖励
+7	兑换	EXCHANGE	用道具兑换奖励，次数见 Params

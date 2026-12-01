@@ -1,5 +1,6 @@
 {
   "Activity.tsv": [],
+  "ActivityKind.tsv": [],
   "AllianceJoinType.tsv": [],
   "AllianceLv.tsv": [],
   "AlliancePos.tsv": [],
@@ -45,6 +46,7 @@
   "ResLandFirst.tsv": [],
   "ResLandType.tsv": [],
   "ServerGroup.tsv": [],
+  "SevenDaySign.tsv": [],
   "Skill.tsv": [],
   "SystemOpen.tsv": [],
   "TargetType.tsv": [

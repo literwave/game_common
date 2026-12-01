@@ -138,7 +138,7 @@ class BalanceChecks(unittest.TestCase):
     def test_source_export_consistency(self):
         rules = load_directory_key_rules(str(ROOT / 'tsv'))
         reviewed = ('Global', 'Guide', 'BuildingDetail', 'BuildingLv', 'EffectType', 'MainTask', 'DailyTask',
-                    'WeekTask', 'Activity', 'ResLand', 'ResLandFirst', 'Monster',
+                    'WeekTask', 'Activity', 'ActivityKind', 'SevenDaySign', 'ResLand', 'ResLandFirst', 'Monster',
                     'MonsterGroup', 'Lottery', 'Hero', 'HeroLv', 'Skill', 'City', 'Item')
         for name in reviewed:
             columns, types, targets, _, data = TABLES[name]

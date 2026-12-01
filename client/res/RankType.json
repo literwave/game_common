@@ -2,7 +2,7 @@
   {
     "Id": 1,
     "Name": "战力",
-    "Desc": "势力战力榜（对齐 Activity.Params.rank_type）"
+    "Desc": "势力战力榜"
   },
   {
     "Id": 2,

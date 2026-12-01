@@ -123,12 +123,14 @@ git submodule update --init --recursive
 | `TargetType` | 行军目标类型枚举；对齐 `world.proto` / 战报 `targetType`：1回城/2打怪/3占领资源地/4移动/5攻打城池/6调动；`Speed` 为该类型行军速度（每秒移动格数，`number`，用于按路径长度算 `endTime`；回城 1.0，调动 1.2，其余 0.6）；调动是普通行军的 2 倍，对齐三战调动速度 +100%，只开到本盟已占领的城，`targetId` 为城池实体 id，不战斗，到达后行军保留且停在该城，不进入守军；占领资源地击败守卫后进入倒计时（`Global.Id=19`），到期完成占领；首占奖励也在此时发放；攻打城池须已入盟，`targetId` 为城池实体 id，多个联盟可同时打同一座城；打开行军界面用 `World.c2s_req_march_route` 预览路线和耗时，不出发 |
 | `TroopState` | 部队状态枚举：0在城/1行军/2停留/3采集/4攻城中 |
 | `ReportType` | 战报类型枚举；对齐 `report.proto` / `battle.proto` 的 `reportType`：1打怪/2攻打玩家/3防守/4占领资源地/5攻城 |
-| `RankType` | 排行榜类型枚举；对齐 `rank.proto` 的 `rankType` / Activity `Params.rank_type`：1战力/2主城等级/3歼敌/4联盟战力；协议见 `proto/rank.proto`（打开时拉取，无实时推送） |
+| `RankType` | 排行榜类型枚举；对齐 `rank.proto` 的 `rankType`：1战力/2主城等级/3歼敌/4联盟战力；协议见 `proto/rank.proto`（打开时拉取，无实时推送） |
 | `Rank` | 排行榜配置；`Id` 与 `RankType.Id` 相同；`RankMax` 为该榜上榜人数上限 |
 | `MainTask` | 主线任务；`NextId` 衔接下一任务，铺到主城 10 级；目标按城建消耗排布，奖励只补下一档的一部分；`Cond` 为 `{ type, ...参数 }`；`Icon`/`Desc`/`Jump` 只导出到前端；协议见 `proto/task.proto`（`taskType=1`） |
 | `DailyTask` | 日常任务；每日重置；资源目标按开服库存量级；字段同主线但无 `NextId`；协议 `taskType=2` |
 | `WeekTask` | 周常任务；每周重置；登录、招募、出征和四资源囤积都高于单日日常；字段同日常；协议 `taskType=3` |
-| `Activity` | 活动；`Type` 1登录/2冲榜/3限时招募/4资源增产/5礼包/6在线/7兑换；冲榜类 `Params.rank_type` → `RankType.Id`；`Time` 为 `{ type, ...参数 }`；`OpenCond`/`Params`/`Rewards` 按类型解释；`Icon`/`Desc`/`Jump` 只导出到前端；协议见 `proto/activity.proto` |
+| `Activity` | 大活动；`OpenList` 为 `{ kind, sub_id, time }`，`kind`→`ActivityKind.Id`，`sub_id` 是该种类子活动表的 `Id`，`time` 为这条子活动的开启时间；一个大活动可配多条，同一类也可开多个；子活动表不回写大活动 id；协议见 `proto/activity.proto` |
+| `ActivityKind` | 活动玩法模板枚举：1签到/2冲榜/3招募/4增产/5充值/6在线/7兑换；签到的内容表是 `SevenDaySign`；`Enum` 导出为 `ActivityKindEnum` |
+| `SevenDaySign` | 七日签到子活动；一行一个子活动，`Id` 为子活动 id，由 `Activity.OpenList` 在 `kind=1` 时用 `sub_id` 引用，表内不存大活动 id；`Rewards` 为 `{ day, reward }`，`reward` 同任务奖励 |
 | `Monster` | 怪物单位；战斗五维对齐武将（武力/谋略/防御/速度/破坏）；`Soldier` 兵力、`Power` 战力（`Soldier*(Attack+Defense)/100`，四舍五入到 10）；1 级怪兵力与开服 5★满编同级，需数个回合，10 级与首领明显更高；`Id` 21–28/31–38/41–48 是 1–8 级城池守军（刀盾/弓手/校尉），校尉兵力对齐同级地图贼寇单兵，刀盾、弓手略低，只被 `City.Team` 引用，不进地图刷新；`SkillId` 可选；`Icon`/`Desc` 只导出到前端 |
 | `MonsterGroup` | 怪物组（地图贼寇/山寨/首领）；`Type` 1贼寇/2山寨/3首领；`Monsters` 为 `{ mid, pos }` 阵容（`mid`→`Monster.Id`）；`Reward` 同任务奖励格式；`Refresh` 刷新秒数；`OpenCond` 如 `{ level = 1 }`；打怪战报/回放见 `proto/report.proto`，战斗流程见 `proto/battle.proto` |
 | `CityType` | 城池类型枚举：1县城/2郡城/3关隘/4州府；同级共用一套守军模板，队数随类型增加，关隘同级比郡城队数更多 |
