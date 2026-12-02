@@ -18,6 +18,7 @@ message s2c_user_base_info {
 	Common.p_pos cityPos = 8;               // 主城坐标
 	int64 allianceId = 9;                   // 联盟 id，0=无联盟
 	repeated BirthZone birthZones = 10;
+	bool autoHeal = 11;                    // 自动治疗开关，默认关
 }
 
 message BirthZone {
@@ -50,10 +51,12 @@ message s2c_sync_soldier {
 }
 
 // 兵营训练 / 医馆治疗队列。count=0 表示空闲
+// 结束时间 = startTime + count × 每兵秒数 - speedupTime
+// 训练每兵 Global.Id=22，治疗每兵 Global.Id=23
 message p_soldier_queue {
-	uint32 count = 1;      // 本批数量
-	double startTime = 2;  // 开始时间戳（秒）
-	double endTime = 3;    // 结束时间戳（秒）
+	uint32 count = 1;       // 本批数量
+	double startTime = 2;   // 开始时间戳（秒）
+	double speedupTime = 3; // 已加速秒数
 }
 
 // 请求兵营、医馆队列。登录和队列变化也推这条
@@ -71,10 +74,47 @@ message c2s_heal_soldier {
 	uint32 count = 1; // 本次治疗数量
 }
 
-// 治疗加速。消耗 itemCount 个 Item.Id=102，每个扣除 useParams.time 秒
+// 训练加速。times 为加速次数
+// 消耗道具和每次扣除秒数读 Global.Id=25：value2.item_id 为道具，value1 为每次秒数，每次消耗 1 个
 // 道具走 s2c_sync_item_data，队列走 s2c_sync_soldier_queue
+message c2s_speedup_soldier {
+	uint32 times = 1;
+}
+
+// 治疗加速。times 为加速次数
+// 消耗道具和每次扣除秒数读 Global.Id=26，字段含义同训练加速
 message c2s_speedup_heal {
-	uint32 itemCount = 1;
+	uint32 times = 1;
+}
+
+// 设置自动治疗。须已开启 SystemOpen.AUTO_HEAL（主城 4 级，与医馆可建等级相同）
+// 开启后：回城伤兵在治疗队列空闲时，按当前资源付得起的数量自动开治；队列忙则等本批结束再续
+// 关闭后只走 c2s_heal_soldier
+message c2s_set_auto_heal {
+	bool open = 1;
+}
+
+message s2c_set_auto_heal {
+	bool open = 1;
+}
+
+// 领取治疗完成的伤兵。须已到结束时间（由开始时间、每兵秒数和已加速秒数算出），本批全部转为可用兵力
+// 兵力走 s2c_sync_soldier，队列清空走 s2c_sync_soldier_queue
+message c2s_claim_heal {
+}
+
+message s2c_claim_heal {
+	uint32 count = 1; // 本次领取数量
+}
+
+// 领取兵营训练中已经完成的部分。只有一条训练队列
+// 已完成数量 = min(本批数量, floor((now-startTime+speedupTime)/Global.Id=22))
+// 未完成的留在队列里继续。count 改为剩余数量，已进行的零头接着计时，不重头练
+message c2s_claim_soldier {
+}
+
+message s2c_claim_soldier {
+	uint32 count = 1; // 本次领取数量，没有已完成的为 0
 }
 
 // 迁主城（消耗道具 Item.Id=1001 迁城令；成功后也可推 s2c_sync_city_pos）
@@ -129,6 +169,7 @@ message s2c_gm_command_help {
     repeated Common.p_common_info ret = 1;
 }
 
+// headIcon → HeadIcon.Id。已获得 HeadIcon.HeroId 对应武将才能更换；Global.Id=2 的创角头像默认可戴
 message c2s_change_head_icon {
     int32 headIcon = 1;
 }

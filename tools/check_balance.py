@@ -93,6 +93,10 @@ class BalanceChecks(unittest.TestCase):
             {r['item_id']: r['count'] for r in globals_[24]['value2']},
             {1: 2, 2: 2},
         )
+        self.assertEqual(globals_[25]['value1'], 3600)
+        self.assertEqual(globals_[25]['value2'], [{'item_id': 101}])
+        self.assertEqual(globals_[26]['value1'], 3600)
+        self.assertEqual(globals_[26]['value2'], [{'item_id': 102}])
 
     def test_opening_budget_requires_progression(self):
         globals_ = {r['Id']: r for r in rows('Global')}
@@ -153,6 +157,11 @@ class BalanceChecks(unittest.TestCase):
             visited.add(current)
             current = tasks[current]['NextId']
         self.assertEqual(visited, tasks.keys())
+        heroes = {r['Id'] for r in rows('Hero')}
+        heads = rows('HeadIcon')
+        self.assertEqual({r['Id'] for r in heads}, heroes)
+        self.assertEqual({r['HeroId'] for r in heads}, heroes)
+        self.assertIn({r['Id']: r for r in rows('Global')}[2]['value1'], heroes)
 
     def test_source_export_consistency(self):
         rules = load_directory_key_rules(str(ROOT / 'tsv'))

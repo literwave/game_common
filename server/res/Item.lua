@@ -47,11 +47,7 @@ return {
         ["Id"] = 101,
         ["Name"] = "训练加速",
         ["BuyDiamond"] = 50,
-        ["useParams"] = {
-            {
-                ["time"] = 3600
-            }
-        },
+        ["useParams"] = {},
         ["Kind"] = 5,
         ["Overlap"] = 999
     },
@@ -59,11 +55,7 @@ return {
         ["Id"] = 102,
         ["Name"] = "治疗加速",
         ["BuyDiamond"] = 50,
-        ["useParams"] = {
-            {
-                ["time"] = 3600
-            }
-        },
+        ["useParams"] = {},
         ["Kind"] = 5,
         ["Overlap"] = 999
     },
