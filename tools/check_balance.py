@@ -74,6 +74,20 @@ class BalanceChecks(unittest.TestCase):
                 self.assertIn(detail['EffectType'], effect_ids)
         globals_ = {r['Id']: r for r in rows('Global')}
         self.assertEqual(globals_[22]['value1'], 8)
+        build_types = {r['Id']: r for r in rows('BuildType')}
+        self.assertEqual(set(build_types), set(details))
+        self.assertEqual(
+            {i: (build_types[i]['Enum'], build_types[i]['Name']) for i in build_types},
+            {
+                1: ('MAIN_HALL', '主城'), 2: ('DRILL_GROUND', '校场'),
+                3: ('HERO_HALL', '聚贤府'), 4: ('BARRACKS', '兵营'),
+                7: ('HOSPITAL', '医馆'), 8: ('ACADEMY', '太学'),
+                9: ('WALL', '城墙'), 10: ('FARM', '农场'),
+                11: ('LUMBER_MILL', '伐木场'), 12: ('IRON_MINE', '铁矿'),
+                13: ('WAREHOUSE', '仓库'), 14: ('RECRUIT', '点将台'),
+                15: ('MARKET', '商行'), 16: ('QUARRY', '采石场'),
+            },
+        )
         self.assertEqual(globals_[23]['value1'], 3)
         self.assertEqual(
             {r['item_id']: r['count'] for r in globals_[24]['value2']},
@@ -142,7 +156,7 @@ class BalanceChecks(unittest.TestCase):
 
     def test_source_export_consistency(self):
         rules = load_directory_key_rules(str(ROOT / 'tsv'))
-        reviewed = ('Global', 'Guide', 'BuildingDetail', 'BuildingLv', 'EffectType', 'MainTask', 'DailyTask',
+        reviewed = ('Global', 'Guide', 'BuildingDetail', 'BuildingLv', 'BuildType', 'EffectType', 'MainTask', 'DailyTask',
                     'WeekTask', 'Activity', 'ActivityKind', 'SevenDaySign', 'ResLand', 'ResLandFirst', 'Monster',
                     'MonsterGroup', 'Lottery', 'Hero', 'HeroLv', 'Skill', 'City', 'Item')
         for name in reviewed:

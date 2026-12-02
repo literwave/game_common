@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package Build;
 
-// bid → BuildingDetail.Id
+// bid → BuildType.Id，与 BuildingDetail.Id 相同
 message p_build_info {
 	int32 bid = 1;
 	int32 level = 2;

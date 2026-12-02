@@ -6,6 +6,7 @@
   "AlliancePos.tsv": [],
   "BuildingDetail.tsv": [],
   "BuildingLv.tsv": [],
+  "BuildType.tsv": [],
   "ChatChannel.tsv": [],
   "City.tsv": [
     "Type",
