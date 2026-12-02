@@ -1,5 +1,5 @@
 
-Ð
+­
 
 user.protoUsercommon.proto"
 c2s_user_base_info"Ð
@@ -40,7 +40,21 @@ allianceId"
 offlineTime
  (RofflineTime"L
 s2c_sync_soldier8
-soldierInfo (2.Common.p_soldier_infoRsoldierInfo"0
+soldierInfo (2.Common.p_soldier_infoRsoldierInfo"_
+p_soldier_queue
+count (Rcount
+	startTime (R	startTime
+endTime (RendTime"
+c2s_req_soldier_queue"„
+s2c_sync_soldier_queue5
+
+trainQueue (2.User.p_soldier_queueR
+trainQueue3
+	healQueue (2.User.p_soldier_queueR	healQueue"(
+c2s_heal_soldier
+count (Rcount"0
+c2s_speedup_heal
+	itemCount (R	itemCount"0
 c2s_move_city
 pos (2.Common.p_posRpos"8
 s2c_move_city'

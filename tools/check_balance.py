@@ -74,6 +74,11 @@ class BalanceChecks(unittest.TestCase):
                 self.assertIn(detail['EffectType'], effect_ids)
         globals_ = {r['Id']: r for r in rows('Global')}
         self.assertEqual(globals_[22]['value1'], 8)
+        self.assertEqual(globals_[23]['value1'], 3)
+        self.assertEqual(
+            {r['item_id']: r['count'] for r in globals_[24]['value2']},
+            {1: 2, 2: 2},
+        )
 
     def test_opening_budget_requires_progression(self):
         globals_ = {r['Id']: r for r in rows('Global')}

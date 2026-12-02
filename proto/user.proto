@@ -49,6 +49,34 @@ message s2c_sync_soldier {
 	Common.p_soldier_info soldierInfo = 1;
 }
 
+// 兵营训练 / 医馆治疗队列。count=0 表示空闲
+message p_soldier_queue {
+	uint32 count = 1;      // 本批数量
+	double startTime = 2;  // 开始时间戳（秒）
+	double endTime = 3;    // 结束时间戳（秒）
+}
+
+// 请求兵营、医馆队列。登录和队列变化也推这条
+message c2s_req_soldier_queue {
+}
+
+message s2c_sync_soldier_queue {
+	p_soldier_queue trainQueue = 1; // 兵营训练队列
+	p_soldier_queue healQueue = 2;  // 医馆治疗队列
+}
+
+// 发起治疗。耗时 = count × Global.Id=23；每兵消耗见 Global.Id=24
+// 结果用 s2c_sync_soldier_queue，兵力用 s2c_sync_soldier，资源用 s2c_sync_user_res_list
+message c2s_heal_soldier {
+	uint32 count = 1; // 本次治疗数量
+}
+
+// 治疗加速。消耗 itemCount 个 Item.Id=102，每个扣除 useParams.time 秒
+// 道具走 s2c_sync_item_data，队列走 s2c_sync_soldier_queue
+message c2s_speedup_heal {
+	uint32 itemCount = 1;
+}
+
 // 迁主城（消耗道具 Item.Id=1001 迁城令；成功后也可推 s2c_sync_city_pos）
 message c2s_move_city {
 	Common.p_pos pos = 1;                  // 目标坐标
